@@ -1,0 +1,7 @@
+{
+    "description": "PHP tooling used by MergeGuard. Kept separate from any analyzed repository.",
+    "require": {
+        "php": "^8.2",
+        "nikic/php-parser": "^5.0"
+    }
+}

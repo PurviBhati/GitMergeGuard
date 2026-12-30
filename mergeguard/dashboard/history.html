@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MergeGuard history</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="MergeGuard home">
+      <span class="brand-mark">M</span><span>MergeGuard</span>
+    </a>
+    <nav>
+      <a class="nav-item new-analysis" href="/?new=1"><span class="nav-icon">&#43;</span>+ New</a>
+      <a class="nav-item" href="/"><span class="nav-icon">&#9638;</span>Dashboard</a>
+      <a class="nav-item active" href="/history"><span class="nav-icon">&#8634;</span>History</a>
+      <a class="nav-item" href="/docs"><span class="nav-icon">&#10067;</span>API docs</a>
+    </nav>
+    <div class="sidebar-account"><span class="account-label">Signed in as</span><strong data-user-name>Account</strong><button type="button" data-logout>Sign out</button></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Saved analyses</p>
+        <h1>History</h1>
+      </div>
+      <a class="button-link" href="/?new=1">+ New analysis</a>
+    </header>
+    <p class="history-intro">Past branch comparisons and their saved warnings.</p>
+    <section id="history-error" class="error-banner" hidden></section>
+    <section id="history-empty" class="empty-state history-empty" hidden>
+      <div class="empty-icon">&#8634;</div>
+      <h2>No analyses saved yet</h2>
+      <p>Run an analysis from the dashboard. History starts with analyses run after this feature is installed; older reports are not imported automatically.</p>
+    </section>
+    <section id="history-list" class="history-list" aria-live="polite"></section>
+  </main>
+  <script src="/dashboard/history.js"></script>
+  <script src="/dashboard/auth.js"></script>
+</body>
+</html>

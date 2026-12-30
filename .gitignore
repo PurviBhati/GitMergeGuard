@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+php-tools/vendor/
+mergeguard-report/
+demo-output/

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · MergeGuard</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="/login"><span class="brand-mark">M</span><span>MergeGuard</span></a>
+    <p class="eyebrow">Welcome back</p><h1>Sign in</h1><p class="auth-copy">Sign in to review your saved branch analyses.</p>
+    <form id="auth-form" data-endpoint="/auth/login">
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+      <p id="auth-error" class="error-banner" role="alert" hidden></p>
+      <button class="auth-submit" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch">New to MergeGuard? <a href="/register">Create an account</a></p>
+  </main>
+  <script src="/dashboard/auth.js"></script>
+</body>
+</html>

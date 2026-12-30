@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MergeGuard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="MergeGuard home">
+      <span class="brand-mark">M</span>
+      <span>MergeGuard</span>
+    </a>
+    <nav>
+      <a class="nav-item new-analysis" href="/?new=1">
+        <span class="nav-icon">&#43;</span>
+        + New
+      </a>
+      <a class="nav-item active" href="/">
+        <span class="nav-icon">&#9638;</span>
+        Dashboard
+      </a>
+      <a class="nav-item" href="/history">
+        <span class="nav-icon">&#8634;</span>
+        History
+      </a>
+      <a class="nav-item" href="/docs">
+        <span class="nav-icon">&#10067;</span>
+        API docs
+      </a>
+    </nav>
+    <div class="sidebar-account"><span class="account-label">Signed in as</span><strong data-user-name>Account</strong><button type="button" data-logout>Sign out</button></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Repository analysis</p>
+        <h1>Breaking points &amp; warnings</h1>
+      </div>
+      <div id="status" class="status-pill"><span></span> API ready</div>
+    </header>
+
+    <section class="analyze-card">
+      <form id="analysis-form">
+        <div class="repository-row">
+          <label>
+            Project URL or local folder
+            <input id="repository" name="repository_path" required placeholder="https://github.com/org/project or C:\projects\project">
+            <span class="field-hint">For private projects, use your local clone. Fetch uses its configured Git authentication.</span>
+          </label>
+          <button id="fetch-branches" class="secondary-button fetch-button" type="button" title="Fetch current branch refs from origin using configured Git authentication">Fetch origin branches</button>
+        </div>
+        <div class="branch-row">
+          <label>
+            Base branch
+            <select id="base" name="base_branch" required>
+              <option value="main">main</option>
+            </select>
+          </label>
+          <label>
+            Target branch
+            <select id="target" name="target_branch" required>
+              <option value="" disabled selected>Fetch branches first</option>
+            </select>
+          </label>
+          <button id="analyze-button" type="submit">
+            <span class="button-icon">&#9654;</span>
+            Analyze changes
+          </button>
+        </div>
+        <label class="working-tree-option"><input id="include-working-tree" type="checkbox" checked> Include uncommitted changes from this local checkout <span>(staged, unstaged, and untracked files; checkout the selected target branch first)</span></label>
+        <p id="branch-fetch-note" class="branch-fetch-note" hidden></p>
+      </form>
+    </section>
+
+    <section id="error" class="error-banner" hidden></section>
+
+    <section id="run-status" class="run-status" role="status" aria-live="polite" hidden>
+      <span class="run-spinner" aria-hidden="true"></span>
+      <div><strong id="run-title">Analysis in progress</strong><span id="run-detail">Checking the repository and comparing branches.</span></div>
+    </section>
+
+    <details class="diagnostics-panel">
+      <summary>Activity log <span id="log-count">0</span></summary>
+      <div class="diagnostics-toolbar">
+        <span>Recent browser and analysis events</span>
+        <button id="copy-log" class="secondary-button" type="button">Copy log</button>
+      </div>
+      <ol id="activity-log" class="activity-log" aria-live="polite">
+        <li class="log-empty">No activity yet. Run an analysis to see diagnostic details here.</li>
+      </ol>
+    </details>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-icon">&#9741;</div>
+      <h2>Ready to analyze</h2>
+      <p>Enter a public GitHub/GitLab URL or a local Laravel checkout. Private projects work from a local clone.</p>
+    </section>
+
+    <section id="report" hidden>
+      <div class="metrics">
+        <article class="metric">
+          <div class="metric-label">Problems found</div>
+          <strong id="metric-total">0</strong>
+          <span>Confirmed errors and potential risks</span>
+        </article>
+        <article class="metric">
+          <div class="metric-label">Changed files</div>
+          <strong id="metric-files">0</strong>
+          <span>Files in this comparison</span>
+        </article>
+        <article class="metric">
+          <div class="metric-label">Files checked</div>
+          <strong id="metric-checked">0</strong>
+          <span>Included in automated impact checks</span>
+        </article>
+        <article class="metric not-checked-metric">
+          <div class="metric-label">Not checked</div>
+          <strong id="metric-not-checked">0</strong>
+          <span>Review the reason below</span>
+        </article>
+      </div>
+
+      <section class="review-section" aria-labelledby="review-title">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow">Review before merging</p>
+            <h2 id="review-title">All breaking points and warnings</h2>
+            <p id="report-note">Findings describe potential or confirmed impact; review the affected usage before merging.</p>
+          </div>
+          <div class="report-actions">
+            <button id="copy-report" class="secondary-button" type="button">Copy full report</button>
+            <button id="download-report" class="secondary-button" type="button">Download report</button>
+          </div>
+        </div>
+        <section id="warnings" class="warnings-panel" aria-live="polite">
+          <div class="warning-heading"><strong>Scan coverage limits</strong><span id="warning-count" class="review-count">0</span></div>
+          <p id="warning-empty" class="warning-empty">No analysis warnings.</p>
+          <ul id="warning-list"></ul>
+        </section>
+
+        <div class="content-grid">
+          <article class="panel findings-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Results</p>
+                <h2>Problems found</h2>
+              </div>
+              <select id="severity-filter" aria-label="Filter findings by severity">
+                <option value="all">All severities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+                <option value="info">Info</option>
+              </select>
+            </div>
+            <div id="findings" class="findings"></div>
+            <nav id="findings-pagination" class="findings-pagination" aria-label="Findings pages" hidden></nav>
+            <section id="resolved-findings" class="resolved-findings" hidden aria-live="polite">
+              <h3>Resolved since previous scan</h3>
+              <ul id="resolved-findings-list"></ul>
+            </section>
+          </article>
+
+          <aside class="panel details-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Overview</p>
+                <h2>Comparison</h2>
+              </div>
+            </div>
+            <dl class="comparison">
+              <div><dt>Base</dt><dd id="base-value">-</dd></div>
+              <div><dt>Target</dt><dd id="target-value">-</dd></div>
+              <div><dt>Parser</dt><dd id="parser-value">-</dd></div>
+              <div><dt>PHPStan</dt><dd id="phpstan-value">-</dd></div>
+            </dl>
+            <div class="panel-divider"></div>
+            <h3>Changed files</h3>
+            <div id="changed-files" class="changed-files"></div>
+          </aside>
+        </div>
+        <section class="changes-review panel" aria-labelledby="changes-review-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Changed files</p>
+              <h2 id="changes-review-title">Code changes and check status</h2>
+              <p id="changes-review-note" class="changes-review-note">Expand a file to review its diff and check status.</p>
+            </div>
+          </div>
+          <div id="change-diffs" class="change-diffs"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="/dashboard/app.js"></script>
+  <script src="/dashboard/auth.js"></script>
+</body>
+</html>
