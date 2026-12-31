@@ -2,7 +2,9 @@
 
 <img width="1874" height="975" alt="image" src="https://github.com/user-attachments/assets/e625a89e-3026-4873-8cd0-41bc84adb3c2" />
 
+
 <img width="1530" height="560" alt="mergeguard-img" src="https://github.com/user-attachments/assets/e2bf9a48-c56e-4692-98e5-ced0cf2df3da" />
+
 
 
 Static regression analyzer for Laravel pull requests. It compares two branches and reports code
